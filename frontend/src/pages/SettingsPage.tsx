@@ -79,7 +79,7 @@ export function SettingsPage() {
         <div>Mode: {data?.provider}</div>
         <div>Angel One configured: {String(data?.angel_configured)}</div>
         <p className="mt-2">
-          Credentials are never entered in the browser. Set ANGEL_* variables in the backend <span className="font-mono">.env</span>.
+          Broker form upar hai. Secrets browser / localStorage mein nahi rukte — sirf is machine ke backend par.
         </p>
         <div className="mt-3 uppercase tracking-wider text-slate-500">Score weights</div>
         <pre className="mt-1 font-mono text-[11px]">{JSON.stringify(data?.weights, null, 2)}</pre>
