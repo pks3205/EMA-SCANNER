@@ -1,0 +1,59 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+*.tsbuildinfo
+.npm
+.vite
+
+# Data / cache
+data/*.db
+data/*.sqlite
+backend/data/
+**/*.db-shm
+**/*.db-wal
+data/*.parquet
+data/cache/
+data/logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# PWA generated
+frontend/public/sw.js
+frontend/public/workbox-*.js

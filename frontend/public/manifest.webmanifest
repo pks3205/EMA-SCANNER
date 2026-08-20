@@ -1,0 +1,14 @@
+{
+  "name": "EMA OI RADAR",
+  "short_name": "EMA RADAR",
+  "description": "Indian market EMA + Volume + OI/PCR scanner",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#0b1017",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
