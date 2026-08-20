@@ -95,7 +95,7 @@ class AngelOneMarketDataProvider(FullMarketProvider):
         self._token_map: dict[str, str] = {}
         self._fno: set[str] = set()
         self._bucket = TokenBucket(rate=8.0, burst=12)
-        self._client = httpx.Client(timeout=20.0)
+        self._client = httpx.Client(timeout=httpx.Timeout(8.0, connect=5.0))
         self._local_ip = "127.0.0.1"
         self._public_ip = "127.0.0.1"
         self._mac = "00:00:00:00:00:00"

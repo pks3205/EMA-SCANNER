@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 from datetime import datetime
 from typing import Any
@@ -109,6 +110,11 @@ def status(request: Request) -> dict:
         "autoscan": autoscan.status_payload(),
         "quality": store.quality,
         "regime": store.regime,
+        "broker": {
+            "mode": provider.mode,
+            "connected": bool(provider.connected and provider.mode == "angelone"),
+            "configured": settings.angel_configured,
+        },
     }
 
 
@@ -584,6 +590,73 @@ def replay(body: ReplayIn, request: Request) -> dict:
     return result
 
 
+# ---------- broker / Angel One (secrets never leave the backend) ----------
+
+
+class BrokerConnectIn(BaseModel):
+    api_key: str = ""
+    client_code: str = ""
+    pin: str = ""
+    totp_secret: str = ""
+    persist: bool = True
+    use_saved: bool = False
+
+
+@router.get("/api/v1/broker")
+def broker_status(request: Request) -> dict:
+    from app.services.broker import broker_public_status
+
+    return broker_public_status(request.app.state.settings, request.app.state.provider)
+
+
+@router.post("/api/v1/broker/connect")
+async def broker_connect(body: BrokerConnectIn, request: Request) -> dict:
+    from app.services.broker import connect_angel
+
+    creds = None
+    if not body.use_saved:
+        if not (body.api_key and body.client_code and body.pin and body.totp_secret):
+            raise HTTPException(
+                422,
+                "API key, client code, PIN and TOTP secret are required (or send use_saved=true).",
+            )
+        creds = {
+            "api_key": body.api_key,
+            "client_code": body.client_code,
+            "pin": body.pin,
+            "totp_secret": body.totp_secret,
+        }
+    result = await asyncio.to_thread(
+        connect_angel,
+        request.app,
+        creds=creds,
+        persist=body.persist,
+        use_saved=body.use_saved,
+    )
+    return result
+
+
+@router.post("/api/v1/broker/disconnect")
+def broker_disconnect(request: Request) -> dict:
+    from app.services.broker import disconnect_angel
+
+    return disconnect_angel(request.app)
+
+
+@router.post("/api/v1/broker/forget")
+def broker_forget(request: Request) -> dict:
+    from app.services.broker import forget_angel
+
+    return forget_angel(request.app)
+
+
+@router.get("/api/v1/access")
+def access_info() -> dict:
+    from app.services.broker import lan_urls
+
+    return lan_urls()
+
+
 # ---------- settings ----------
 
 
@@ -616,6 +689,7 @@ def get_settings_api(request: Request, db: Session = Depends(get_session)) -> di
         "weights": s.score_weights(),
         "provider": s.data_provider,
         "angel_configured": s.angel_configured,
+        "broker": broker_status(request),
     }
 
 

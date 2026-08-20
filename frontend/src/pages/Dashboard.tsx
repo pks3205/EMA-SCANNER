@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { endpoints } from "../api/client";
 import { Top5 } from "../components/Top5";
 import { ResultsTable } from "../components/ResultsTable";
+import { AngelConnect } from "../components/AngelConnect";
+import { AccessCard } from "../components/AccessCard";
 import { alignColor, fmt } from "../lib/cn";
 
 export function Dashboard() {
@@ -59,6 +61,11 @@ export function Dashboard() {
       {a?.data === "Delayed" && (
         <div className="rounded border border-warn/40 bg-warn/10 px-3 py-2 text-sm text-warn">DATA UPDATE DELAYED</div>
       )}
+
+      <div className="grid gap-3 lg:grid-cols-2">
+        <AngelConnect />
+        <AccessCard />
+      </div>
 
       <Top5 rows={top.data?.top} status={a} />
       <ResultsTable rows={results.data?.results} />

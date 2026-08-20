@@ -53,6 +53,12 @@ export const endpoints = {
   putSettings: (body: unknown) => api("/api/v1/settings", { method: "PUT", body: JSON.stringify(body) }),
   defaultQuery: () => api<any>("/api/v1/scanner/default"),
   presets: () => api<any>("/api/v1/scanner/presets"),
+  broker: () => api<any>("/api/v1/broker"),
+  brokerConnect: (body: unknown) =>
+    api<any>("/api/v1/broker/connect", { method: "POST", body: JSON.stringify(body) }),
+  brokerDisconnect: () => api<any>("/api/v1/broker/disconnect", { method: "POST" }),
+  brokerForget: () => api<any>("/api/v1/broker/forget", { method: "POST" }),
+  access: () => api<any>("/api/v1/access"),
 };
 
 export type StatusPayload = {
@@ -64,6 +70,7 @@ export type StatusPayload = {
   autoscan: AutoscanStatus;
   quality: any;
   regime: any;
+  broker?: { mode: string; connected: boolean; configured: boolean };
 };
 
 export type AutoscanStatus = {

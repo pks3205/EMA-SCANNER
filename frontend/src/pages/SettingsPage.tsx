@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { endpoints } from "../api/client";
+import { AngelConnect } from "../components/AngelConnect";
+import { AccessCard } from "../components/AccessCard";
 
 export function SettingsPage() {
   const qc = useQueryClient();
@@ -14,6 +16,8 @@ export function SettingsPage() {
   return (
     <div className="space-y-3">
       <h1 className="text-[11px] uppercase tracking-[0.22em] text-gold">Settings</h1>
+      <AngelConnect />
+      <AccessCard />
       <section className="panel space-y-3 p-3 text-sm">
         <label className="flex items-center justify-between">
           Auto scan

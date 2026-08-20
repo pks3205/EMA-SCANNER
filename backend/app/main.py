@@ -32,6 +32,9 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     setup_logging(settings.log_level)
     settings.ensure_dirs()
+    from app.services.broker import apply_saved_credentials
+
+    apply_saved_credentials(settings)
     init_db()
     with session_scope() as db:
         seed_if_empty(db)

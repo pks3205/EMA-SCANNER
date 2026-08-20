@@ -79,6 +79,17 @@ docker compose up --build
 
 The UI talks to the API through **relative** `/api` URLs (Vite proxies to the backend). Never point the browser at `localhost` when you are on the phone.
 
+## Angel One — dashboard se connect
+
+Radar page aur Settings dono par **Angel One SmartAPI** form hai.
+
+1. API Key, Client code, PIN, TOTP secret yahi form mein daalo
+2. **Connect** dabaao
+3. Login backend par hota hai — secrets browser / localStorage mein nahi jaate
+4. Fail ho to scanner Mock par hi rehta hai
+
+Details chat mein mat bhejna.
+
 ## Mock mode vs Angel One
 
 | Mode | How | Credentials |

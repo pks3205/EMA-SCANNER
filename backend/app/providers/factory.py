@@ -22,6 +22,11 @@ def get_provider(settings: Settings | None = None) -> FullMarketProvider:
     return _provider
 
 
+def set_provider(provider: FullMarketProvider) -> None:
+    global _provider
+    _provider = provider
+
+
 def reset_provider() -> None:
     global _provider
     _provider = None

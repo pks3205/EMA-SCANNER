@@ -40,6 +40,8 @@ backend/data/
 data/*.parquet
 data/cache/
 data/logs/
+data/.angel*
+data/.angel_runtime.json
 *.log
 
 # IDE

@@ -99,10 +99,14 @@ class MarketStore:
         self._quality_ok()
 
     def step_live(self) -> None:
-        """Incremental update — mock ticks or (later) websocket deltas."""
+        """Incremental update — mock ticks. Angel One is not quote-stormed."""
         step = getattr(self.provider, "step", None)
-        if callable(step):
-            step()
+        if not callable(step):
+            self.last_ingest = now_ist()
+            self.provider_status = self.provider.status()
+            self._quality_ok()
+            return
+        step()
         now = now_ist()
         for inst in INSTRUMENTS:
             st = self.symbols.get(inst.symbol)
@@ -111,7 +115,6 @@ class MarketStore:
             q = self.provider.get_quote(inst.symbol)
             if q:
                 st.last_price = q.ltp
-            # Refresh last bar from provider cache (mock mutates in place; angelone would patch)
             for tf in ("1m", "5m", "15m"):
                 rows = self.provider.get_ohlcv(inst.symbol, tf, limit=1)
                 if not rows:
