@@ -41,7 +41,25 @@ export default defineConfig({
     strictPort: true,
     allowedHosts: true,
     proxy: {
-      "/api": { target: "http://127.0.0.1:8000", changeOrigin: true, ws: true },
+      "/api": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: true,
+        ws: true,
+        configure: (proxy) => {
+          proxy.on("error", (_err, _req, res) => {
+            const r = res as { writeHead?: Function; end?: Function; headersSent?: boolean };
+            if (r && !r.headersSent && r.writeHead && r.end) {
+              r.writeHead(503, { "Content-Type": "application/json" });
+              r.end(
+                JSON.stringify({
+                  error:
+                    "Backend nahi chal raha (port 8000). Dusri window mein uvicorn start karo, phir F5.",
+                }),
+              );
+            }
+          });
+        },
+      },
       "/health": { target: "http://127.0.0.1:8000", changeOrigin: true },
       "/docs": { target: "http://127.0.0.1:8000", changeOrigin: true },
     },

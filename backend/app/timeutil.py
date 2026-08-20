@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from enum import Enum
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-IST = ZoneInfo("Asia/Kolkata")
-UTC = ZoneInfo("UTC")
+try:
+    IST = ZoneInfo("Asia/Kolkata")
+    UTC = ZoneInfo("UTC")
+except ZoneInfoNotFoundError:
+    # Windows without tzdata still gets a fixed IST offset.
+    IST = timezone(timedelta(hours=5, minutes=30))
+    UTC = timezone.utc
 
 PRE_OPEN_START = time(9, 0)
 PRE_OPEN_END = time(9, 15)

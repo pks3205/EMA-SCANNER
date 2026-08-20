@@ -1,18 +1,31 @@
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers || {}),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...(init?.headers || {}),
+      },
+    });
+  } catch {
+    throw new Error(
+      "Backend nahi mil raha (port 8000). Dusri PowerShell mein uvicorn chalao, phir F5 dabaao.",
+    );
+  }
   if (!res.ok) {
-    let detail = `Request failed (${res.status})`;
+    let detail = "";
     try {
       const body = await res.json();
-      detail = body.error || body.detail || detail;
+      detail = body.error || (typeof body.detail === "string" ? body.detail : "") || "";
     } catch {
       /* ignore */
+    }
+    if (res.status === 500 || res.status === 502 || res.status === 503 || !detail) {
+      throw new Error(
+        detail ||
+          "Backend nahi chal raha (port 8000). Pehle uvicorn start karo, 10 second wait, phir page Refresh (F5).",
+      );
     }
     throw new Error(detail);
   }
